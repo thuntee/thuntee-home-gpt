@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th" data-version="6">
+<html lang="th" data-version="6.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -489,8 +489,94 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:300px){.hero h1{font-size:6.5vw}}
 @media(forced-colors:active){.hero h1 span,.hero h1 i{color:CanvasText}}
 
+/* Home 6.1 | Local views. No feed is delivered to this page. */
+#today,#rd,#numbers{scroll-margin-top:6px}
+#today{margin-top:17px}
+#today .day-top,#rd .day-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 8px}
+#today .day-top{padding-inline:3px}
+#today h2{font-size:23px}
+#weekly{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:630;font-size:14px;min-height:44px}
+#weekly:hover{text-decoration:underline}
+.day-info{display:flex;align-items:center;gap:6px;color:#536482;font-size:14px}
+.day-info svg,#weekly svg,#rd h2 svg{flex:none}
+#today .day-info{margin:-2px 3px 12px}
+#daily-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.day-tile{display:grid;grid-template-columns:48px 1fr 17px;gap:0 13px;align-items:center;padding:19px 15px 19px 16px;text-align:left;min-width:0;border-radius:18px;background:linear-gradient(112deg,var(--tint),white 70%);border:1px solid var(--edge);box-shadow:0 2px 6px #182f5b05}
+.day-tile .day-icon{grid-row:1/3;width:48px;height:48px;display:grid;place-items:center;background:var(--soft);color:var(--tone);border-radius:15px}
+.day-tile b{font-size:18px;color:var(--navy);align-self:end;line-height:1.45}
+.day-tile small{font-size:14px;color:#495b79;align-self:start;line-height:1.5;margin-top:3px}
+.day-tile .day-arrow{grid-column:3;grid-row:1/3;justify-self:end;color:var(--tone)}
+.day-tile:hover{border-color:var(--tone);box-shadow:0 3px 10px #20387410}
+.day-tile:active{transform:scale(.99)}
+[data-day=money]{--tone:#087360;--soft:#d7f5eb;--tint:#f1fcf8;--edge:#cbe9e2}
+[data-day=area]{--tone:#2158c7;--soft:#dfebff;--tint:#f0f6ff;--edge:#d1e1fb}
+[data-day=poll]{--tone:#b54c14;--soft:#ffead7;--tint:#fff7ee;--edge:#f3dec9}
+[data-day=impact]{--tone:#7445c3;--soft:#eee5ff;--tint:#f8f5ff;--edge:#e3d9f7}
+#rd{margin:19px 0 22px;padding:16px 20px 18px}
+#rd h2{display:flex;align-items:center;gap:7px;letter-spacing:-.35px;color:#153678;font-size:20px}
+#rd-switch{display:flex;align-items:center;border-bottom:1px solid var(--hair);margin:6px 0 15px;gap:15px}
+#rd-switch button{position:relative;color:#4e607b;font-weight:575;font-size:15px;min-height:45px;min-width:44px;padding-inline:4px}
+#rd-switch button[aria-pressed=true]{color:#1949ae;font-weight:710}
+#rd-switch button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor;border-radius:5px}
+#rd h3{font-size:18px;line-height:1.5}
+.rd-view p,.day-content p{color:var(--dim);font-size:15px;line-height:1.65;margin:6px 0}
+#rd .rd-wait,.day-content .rd-wait{background:#f5f8fc;color:#485b7a;border-radius:12px;margin:11px 0 0;padding:11px 13px;font-size:14px}
+#rd .rd-jump,.day-content a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:15px;color:var(--blue);font-weight:650}
+.rd-jump:hover,.day-content a:hover{text-decoration:underline}
+#rd .rd-jump{margin-bottom:-7px}
+.rd-view details{margin-top:8px}
+.rd-view summary{padding:10px 0;color:var(--blue);font-size:15px;font-weight:620}
+.rd-view details p{margin-top:0}
+#daily-modal{width:min(94vw,530px);overflow-wrap:anywhere}
+#daily-modal .dhead{padding-block:11px;gap:8px}
+#daily-modal .dhead button{flex:none}
+.day-content{padding:18px 24px 21px}
+.day-content h3{font-size:17px;line-height:1.5}
+.day-content .rd-wait{margin:0 0 15px}
+.day-content hr{border:none;border-top:1px solid var(--hair);margin:17px 0}
+.day-content ul{margin:8px 0 0;padding-left:1.35em;color:#354869}
+.day-content li+li{margin-top:7px}
+.day-content label{display:block;font-size:14px;font-weight:580;min-width:0}
+.day-content input,.day-content select{display:block;width:100%;background:white;border:1px solid #adbed6;border-radius:10px;min-height:46px;padding:9px;font-size:16px;font-weight:450;color:var(--navy);margin-top:5px}
+.day-content select:focus-visible{outline:3px solid #ee8a34;outline-offset:2px}
+.fuel-inputs{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 10px}
+#fuel-total{display:block;min-height:46px;border-radius:11px;padding:12px 14px;background:#ecf9f4;color:#055747;font-weight:640}
+#day-province{margin-bottom:10px}
+.day-content .local-hint{color:#51637e;font-size:13px}
+#numbers .nation-title{margin:0 3px}
+#numbers .sectionhead{margin-top:3px}
+@media(max-width:600px){
+ #today{margin-top:12px}
+ #today h2{font-size:21px}
+ #daily-grid{gap:10px}
+ .day-tile{grid-template-columns:minmax(0,1fr) 19px;grid-template-rows:auto auto 1fr;gap:0;padding:13px;border-radius:16px}
+ .day-tile .day-icon{width:40px;height:40px;border-radius:12px;grid-row:1}
+ .day-icon svg{width:25px;height:25px}
+ .day-tile .day-arrow{grid-row:1;grid-column:2}
+ .day-tile b,.day-tile small{grid-column:1/-1}
+ .day-tile b{font-size:clamp(15px,4.25vw,18px);margin-top:10px}
+ .day-tile small{font-size:13px}
+ #rd{margin-top:14px;padding:14px 15px 15px}
+ #rd-switch{gap:5px;justify-content:space-between}
+ #rd-switch button{font-size:14px;padding-inline:1px}
+ .day-content{padding:16px}
+ .day-info{font-size:13px}
+}
+@media(max-width:359px){
+ #daily-grid{gap:7px}
+ .day-tile{padding:11px 9px}
+ .day-tile b{font-size:14px}
+ .day-tile small{font-size:12px}
+ #rd-switch{flex-wrap:wrap;gap:1px}
+ #rd-switch button{font-size:13px}
+ .fuel-inputs{grid-template-columns:1fr}
+ #weekly{font-size:13px}
+}
+@media(max-width:309px){#daily-grid{grid-template-columns:1fr}}
+@media(forced-colors:active){#rd-switch button[aria-pressed=true]{text-decoration:underline}}
+
 </style>
-<noscript><style>.tools,#burger,#dv-shade,#shareHome{display:none!important}#dv-popover{display:grid!important;position:static!important;grid-template-columns:repeat(2,1fr);width:100%;box-shadow:none}.dv-bar #dv-popover{order:3;flex-basis:100%}.dv-header nav.dv-bar{height:auto;flex-wrap:wrap}body>header.dv-header{position:static}.card{cursor:default}</style></noscript>
+<noscript><style>#today,#rd,.tools,#burger,#dv-shade,#shareHome{display:none!important}#dv-popover{display:grid!important;position:static!important;grid-template-columns:repeat(2,1fr);width:100%;box-shadow:none}.dv-bar #dv-popover{order:3;flex-basis:100%}.dv-header nav.dv-bar{height:auto;flex-wrap:wrap}body>header.dv-header{position:static}.card{cursor:default}</style></noscript>
 </head>
 <body id="home">
 <a class="skip" href="#numbers">ข้ามไปดูข้อมูล</a>
@@ -518,9 +604,87 @@ body:has(dialog[open]){overflow:hidden}
 <a class="cta secondary" href="https://open.thuntee.com/data-lab/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><span><b lang="en">OPEN</b> ตรวจโครงการรัฐ</span></a>
 </div>
 </section>
+<section id="today" aria-labelledby="daily-title">
+ <div class="day-top"><h2 id="daily-title">วันนี้ของคุณ</h2><button id="weekly" type="button" data-day="week" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></svg> สรุปสัปดาห์นี้</button></div>
+ <p class="day-info"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ยังไม่มีข้อมูลที่ตรวจสอบแล้ว</p>
+ <div id="daily-grid">
+  <button class="day-tile" type="button" data-day="money" aria-haspopup="dialog"><span class="day-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2v-2M4 8h15a2 2 0 0 1 2 2v1"/><path d="M22 11h-5a2.5 2.5 0 0 0 0 5h5Z"/><path d="M17.5 13.5h.2"/></svg></span><b>เงินในกระเป๋า</b><small>คำนวณค่าเติมน้ำมัน</small><svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="day-tile" type="button" data-day="area" aria-haspopup="dialog"><span class="day-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b>รอบตัวคุณ</b><small id="area-label">เลือกพื้นที่ที่สนใจ</small><svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="day-tile" type="button" data-day="poll" aria-haspopup="dialog"><span class="day-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4v-4a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3Z"/><path d="M8 13v-3m4 3V7m4 6V9"/></svg></span><b>คนไทยคิดอย่างไร?</b><small>ผลสำรวจ D-vote</small><svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="day-tile" type="button" data-day="impact" aria-haspopup="dialog"><span class="day-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-5"/><path d="m12 2 3 1 3 .5 1.5 3L22 9l-.5 3 .5 3-2.5 2.5-1.5 3-3 .5-3 1-3-1-3-.5-1.5-3L2 15l.5-3L2 9l2.5-2.5 1.5-3L9 3Z"/></svg></span><b>เรื่องที่คุณร่วมทำ</b><small>ผลตรวจจาก OPEN</small><svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+ </div>
+</section>
+<dialog id="daily-modal" aria-labelledby="day-heading">
+ <div class="dhead row"><h2 id="day-heading"></h2><button type="button" id="day-close" autofocus aria-label="ปิดรายละเอียด"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <div class="day-content" id="day-money" hidden>
+  <h3>คำนวณค่าเติมน้ำมัน</h3>
+  <p>กรอกราคาที่หน้าปั๊มและจำนวนลิตรที่ต้องการเติม</p>
+  <div class="fuel-inputs">
+   <label>ราคา (บาท/ลิตร)<input type="text" id="fuel-price" inputmode="decimal" autocomplete="off" placeholder="ราคาต่อลิตร"></label>
+   <label>ปริมาณ (ลิตร)<input type="text" id="fuel-litres" inputmode="decimal" autocomplete="off" placeholder="จำนวนลิตร"></label>
+  </div>
+  <output for="fuel-price fuel-litres" id="fuel-total" aria-live="polite">กรอกทั้งสองช่องเพื่อดูยอดรวม</output>
+  <p class="local-hint">คำนวณบนอุปกรณ์นี้จากตัวเลขที่คุณกรอก</p>
+  <hr><h3>ดีเซลย้อนหลัง 30 วัน ค่าไฟ และสิทธิใกล้หมดเขต</h3>
+  <p class="rd-wait">ยังไม่มีข้อมูลที่ตรวจสอบแล้ว</p>
+ </div>
+ <div class="day-content" id="day-area" hidden>
+  <label>เลือกพื้นที่ที่สนใจ<select id="day-province" autocomplete="off"><option value="">ทั่วประเทศ</option><option>กรุงเทพมหานคร</option><option>กระบี่</option><option>กาญจนบุรี</option><option>กาฬสินธุ์</option><option>กำแพงเพชร</option><option>ขอนแก่น</option><option>จันทบุรี</option><option>ฉะเชิงเทรา</option><option>ชลบุรี</option><option>ชัยนาท</option><option>ชัยภูมิ</option><option>ชุมพร</option><option>เชียงราย</option><option>เชียงใหม่</option><option>ตรัง</option><option>ตราด</option><option>ตาก</option><option>นครนายก</option><option>นครปฐม</option><option>นครพนม</option><option>นครราชสีมา</option><option>นครศรีธรรมราช</option><option>นครสวรรค์</option><option>นนทบุรี</option><option>นราธิวาส</option><option>น่าน</option><option>บึงกาฬ</option><option>บุรีรัมย์</option><option>ปทุมธานี</option><option>ประจวบคีรีขันธ์</option><option>ปราจีนบุรี</option><option>ปัตตานี</option><option>พระนครศรีอยุธยา</option><option>พะเยา</option><option>พังงา</option><option>พัทลุง</option><option>พิจิตร</option><option>พิษณุโลก</option><option>เพชรบุรี</option><option>เพชรบูรณ์</option><option>แพร่</option><option>ภูเก็ต</option><option>มหาสารคาม</option><option>มุกดาหาร</option><option>แม่ฮ่องสอน</option><option>ยโสธร</option><option>ยะลา</option><option>ร้อยเอ็ด</option><option>ระนอง</option><option>ระยอง</option><option>ราชบุรี</option><option>ลพบุรี</option><option>ลำปาง</option><option>ลำพูน</option><option>เลย</option><option>ศรีสะเกษ</option><option>สกลนคร</option><option>สงขลา</option><option>สตูล</option><option>สมุทรปราการ</option><option>สมุทรสงคราม</option><option>สมุทรสาคร</option><option>สระแก้ว</option><option>สระบุรี</option><option>สิงห์บุรี</option><option>สุโขทัย</option><option>สุพรรณบุรี</option><option>สุราษฎร์ธานี</option><option>สุรินทร์</option><option>หนองคาย</option><option>หนองบัวลำภู</option><option>อ่างทอง</option><option>อำนาจเจริญ</option><option>อุดรธานี</option><option>อุตรดิตถ์</option><option>อุทัยธานี</option><option>อุบลราชธานี</option></select></label>
+  <p class="local-hint">เลือกได้โดยไม่ต้องเปิด GPS ใช้เฉพาะในหน้านี้</p>
+  <hr><h3 id="area-heading" aria-live="polite">ทั่วประเทศ</h3>
+  <p>ฝุ่น PM2.5 รายชั่วโมงในรอบ 24 ชั่วโมง ฝน การเดินทาง และโครงการในพื้นที่</p>
+  <p class="rd-wait">ยังไม่มีข้อมูลที่ตรวจสอบแล้ว</p>
+ </div>
+ <div class="day-content" id="day-poll" hidden>
+  <h3>เปรียบเทียบผลสำรวจ D-vote สองรอบ</h3>
+  <p>ยังไม่มีผลสำรวจที่ตรวจสอบแล้วสำหรับเปรียบเทียบ</p>
+  <hr><h3>อ่านผลอย่างไร?</h3>
+  <p>ดูคำถาม ช่วงเวลาสำรวจ และจำนวนผู้ตอบแต่ละรอบก่อนเทียบสัดส่วน ผลสะท้อนความเห็นของผู้ตอบเท่านั้น</p>
+  <a href="#join">ดูหัวข้อที่ชวนตอบ <svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="day-content" id="day-impact" hidden>
+  <h3>สถานะการตรวจสอบจาก OPEN</h3>
+  <p class="rd-wait">ยังไม่มีผลตรวจที่ยืนยันแล้วให้แสดง</p>
+  <p>เมื่อหน่วยงานแจ้งว่าแก้ไขแล้ว เรื่องนั้นยังต้องผ่านการตรวจหลักฐานก่อนจึงจะนับเป็นผลยืนยัน</p>
+  <a href="#follow">ดูวิธีติดตามความคืบหน้า <svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="day-content" id="day-week" hidden>
+  <h3>รอบสัปดาห์</h3>
+  <p class="rd-wait">ยังไม่มีข้อมูลที่ตรวจสอบแล้วสำหรับสรุปสัปดาห์นี้</p>
+  <p>สรุปรายสัปดาห์ครอบคลุมค่าครองชีพ เรื่องในพื้นที่ ผลสำรวจ และความคืบหน้าที่มีหลักฐานยืนยัน</p>
+  <a href="#numbers">ดูตัวชี้วัดประเทศไทยย้อนหลัง <svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+ </div>
+</dialog>
+<section id="rd" class="dv-card" aria-labelledby="rd-title">
+ <div class="day-top"><h2 id="rd-title" lang="en"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="8" opacity=".5"/><path d="M16 16 27 5"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/><circle cx="10.5" cy="11" r="2.8" fill="#ec6c20" stroke="white" stroke-width="1"/></svg> thuntee RADAR</h2><span class="day-info"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> รออัปเดต</span></div>
+ <div id="rd-switch" role="group" aria-label="มุมมอง RADAR"><button type="button" data-view="day" aria-pressed="true" aria-controls="rd-day">วันนี้</button><button type="button" id="follow" data-view="follow" aria-pressed="false" aria-controls="rd-follow">ติดตาม</button><button type="button" id="archive" data-view="past" aria-pressed="false" aria-controls="rd-past">ย้อนหลัง</button><button type="button" id="radar-sources" data-view="about" aria-pressed="false" aria-controls="rd-about">แหล่งข้อมูล</button></div>
+ <div class="rd-view" id="rd-day">
+  <h3>วันนี้มีอะไรที่กระทบคุณ?</h3>
+  <p>ติดตามเรื่องค่าครองชีพ เหตุการณ์ใกล้ตัว และสิทธิที่ใกล้หมดเขต</p>
+  <p class="rd-wait">ยังไม่มีข้อมูลที่ตรวจสอบแล้ว</p>
+ </div>
+ <div class="rd-view" id="rd-follow" hidden>
+  <h3>เรื่องนี้ไปถึงไหนแล้ว?</h3>
+  <p class="rd-wait">ยังไม่มีเรื่องที่ตรวจสอบแล้วให้ติดตาม</p>
+  <details><summary>วิธีอ่านความคืบหน้า</summary>
+   <p>ดูวันที่และหลักฐานของแต่ละเหตุการณ์ แยกคำชี้แจงออกจากผลตรวจยืนยัน หากไม่มีหลักฐานใหม่ สถานะเดิมจะยังคงอยู่</p>
+   <p>เมื่อมีการแก้ไข ให้ดูประวัติและวันที่ตรวจล่าสุดก่อนใช้ข้อมูล</p>
+  </details>
+ </div>
+ <div class="rd-view" id="rd-past" hidden>
+  <h3>คลังเรื่องย้อนหลัง</h3><p class="rd-wait">ยังไม่มีเรื่องย้อนหลังที่ตรวจสอบแล้ว</p>
+  <a class="rd-jump" href="#numbers">ดูกราฟประเทศไทยย้อนหลัง <svg aria-hidden="true" class="day-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="rd-view" id="rd-about" hidden>
+  <h3>ที่มาของข้อมูล</h3>
+  <p>RADAR รวมเรื่องที่ซ้ำกันไว้ด้วยกัน โดยแสดงเฉพาะข้อมูลที่ตรวจสอบแหล่งที่มาและสิทธิ์การเผยแพร่ได้</p>
+  <p>ผลสำรวจมาจาก D-vote ส่วนผลตรวจหลักฐานมาจาก OPEN เมื่อข้อมูลหมดอายุหรือถูกถอน จะแสดงเฉพาะส่วนที่ยังยืนยันได้</p>
+ </div>
+</section>
 <section id="numbers" aria-label="ตัวชี้วัดประเทศไทย">
+<h2 class="nation-title">ตัวชี้วัดประเทศไทย</h2>
 <div class="sectionhead row">
-<p class="asof">ข้อมูล ณ <time datetime="2026-12-25">25 ธ.ค. 2569</time></p>
+<p class="asof">ข้อมูลย้อนหลัง ณ <time datetime="2026-12-25">25 ธ.ค. 2569</time></p>
 <div class="tools row">
 <button class="sourcelink row" data-open="sources" aria-label="ที่มาและวิธีอ่าน" title="ที่มาและวิธีอ่าน" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.6"/></svg><span>ที่มาและวิธีอ่าน</span></button>
 <div class="segment row" role="group" aria-label="รูปแบบการแสดงผล">
@@ -655,5 +819,75 @@ inp.oninput=()=>{err.hidden=true;inp.removeAttribute('aria-invalid')};
   };
 })();
 
+</script>
+<script>
+(() => {
+ 'use strict';
+ const el=id=>document.getElementById(id),modal=el('daily-modal');
+ const modes=[...el('rd-switch').querySelectorAll('button')];
+ function selectView(view){
+   for(const b of modes){
+     const on=b.dataset.view===view;
+     b.setAttribute('aria-pressed',String(on));
+     el(b.getAttribute('aria-controls')).hidden=!on;
+   }
+ }
+ const routes={day:'rd',follow:'follow',past:'archive',about:'radar-sources'};
+ function route(){
+   const key=Object.keys(routes).find(k=>location.hash==='#'+routes[k]);
+   if(!key)return;
+   selectView(key);
+   el('rd').scrollIntoView({block:'start'});
+ }
+ for(const b of modes)b.addEventListener('click',()=>{
+   selectView(b.dataset.view);
+   try{history.replaceState(history.state,'','#'+routes[b.dataset.view])}catch{}
+ });
+ window.addEventListener('hashchange',route);
+ if(location.hash)route();
+ for(const b of document.querySelectorAll('#today [data-day]')){
+   b.addEventListener('click',()=>{
+     el('day-heading').textContent=(b.querySelector('b')||b).textContent.trim();
+     for(const panel of modal.querySelectorAll('.day-content'))panel.hidden=panel.id!=='day-'+b.dataset.day;
+     modal.showModal();modal.scrollTop=0;
+   });
+ }
+ el('day-close').onclick=()=>modal.close();
+ modal.addEventListener('click',e=>{
+   if(e.target!==modal)return;
+   const r=modal.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+ });
+ for(const link of modal.querySelectorAll('a'))link.addEventListener('click',()=>{
+    modal.close();
+    if(link.hash==='#follow')selectView('follow');
+    if(link.hash===location.hash)route();
+ });
+ const province=el('day-province');
+ function area(){
+   el('area-label').textContent=province.value||'เลือกพื้นที่ที่สนใจ';
+   el('area-heading').textContent=province.value||'ทั่วประเทศ';
+ }
+ province.addEventListener('change',area);
+ function amount(s){
+   s=s.trim().replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664));
+   if(!/^\d{1,5}(?:\.\d{1,3})?$/.test(s))return null;
+   const [left,right='']=s.split('.');
+   return Number(left)*1000+Number(right.padEnd(3,'0'));
+ }
+ const price=el('fuel-price'),litres=el('fuel-litres'),total=el('fuel-total');
+ const baht=new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function calculate(){
+   const a=amount(price.value),b=amount(litres.value);
+   if(!price.value.trim()||!litres.value.trim())total.textContent='กรอกทั้งสองช่องเพื่อดูยอดรวม';
+   else if(!a||!b)total.textContent='กรอกจำนวนบวกไม่เกิน 5 หลัก ใช้จุดทศนิยมได้ถึง 3 ตำแหน่ง';
+   else {
+     const satang=(BigInt(a)*BigInt(b)+5000n)/10000n;
+     total.textContent='ค่าเติมน้ำมัน '+baht.format(Number(satang)/100)+' บาท';
+   }
+ }
+ for(const field of [price,litres])field.addEventListener('input',calculate);
+ window.addEventListener('pageshow',()=>{area();calculate()});
+})();
 </script>
 </body></html>
